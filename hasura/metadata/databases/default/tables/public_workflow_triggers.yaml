@@ -1,0 +1,93 @@
+table:
+  schema: public
+  name: workflow_triggers
+object_relationships:
+  - name: workflow
+    using:
+      foreign_key_constraint_on: workflow_id
+select_permissions:
+  - role: user
+    permission:
+      columns: '*'
+      filter:
+        workflow:
+          organization:
+            org_members:
+              user_id:
+                _eq: X-Hasura-User-Id
+insert_permissions:
+  - role: user
+    permission:
+      check:
+        _or:
+          - _and:
+              - workflow:
+                  organization:
+                    org_members:
+                      user_id:
+                        _eq: X-Hasura-User-Id
+                      role:
+                        _eq: owner
+          - _and:
+              - workflow:
+                  organization:
+                    org_members:
+                      user_id:
+                        _eq: X-Hasura-User-Id
+                      role:
+                        _eq: editor
+              - type:
+                  _neq: webhook
+      columns:
+        - workflow_id
+        - type
+        - config
+update_permissions:
+  - role: user
+    permission:
+      columns:
+        - type
+        - config
+      filter:
+        workflow:
+          organization:
+            org_members:
+              user_id:
+                _eq: X-Hasura-User-Id
+              role:
+                _in:
+                  - owner
+                  - editor
+      check:
+        _or:
+          - _and:
+              - workflow:
+                  organization:
+                    org_members:
+                      user_id:
+                        _eq: X-Hasura-User-Id
+                      role:
+                        _eq: owner
+          - _and:
+              - workflow:
+                  organization:
+                    org_members:
+                      user_id:
+                        _eq: X-Hasura-User-Id
+                      role:
+                        _eq: editor
+              - type:
+                  _neq: webhook
+delete_permissions:
+  - role: user
+    permission:
+      filter:
+        workflow:
+          organization:
+            org_members:
+              user_id:
+                _eq: X-Hasura-User-Id
+              role:
+                _in:
+                  - owner
+                  - editor

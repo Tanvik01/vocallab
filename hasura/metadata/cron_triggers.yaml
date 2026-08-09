@@ -1,0 +1,12 @@
+- name: nightly_report_trigger
+  webhook: "{{ACTION_BASE_URL}}/events/cron"
+  schedule: "0 2 * * *"
+  include_in_metadata: true
+  payload:
+    workflow_id: "00000000-0000-0003-0000-000000000002"
+    trigger_type: "scheduled"
+  retry_conf:
+    num_retries: 2
+    retry_interval_seconds: 60
+    timeout_seconds: 60
+    tolerance_seconds: 21600

@@ -1,0 +1,10 @@
+-- Drop in reverse dependency order.
+-- step_runs references workflow_runs and workflow_steps;
+-- workflow_runs references workflows and organizations.
+DROP TABLE IF EXISTS step_runs         CASCADE;
+DROP TABLE IF EXISTS workflow_runs     CASCADE;
+DROP TABLE IF EXISTS workflow_triggers CASCADE;
+DROP TABLE IF EXISTS workflow_steps    CASCADE;
+DROP TABLE IF EXISTS workflows         CASCADE;
+DROP TABLE IF EXISTS org_members       CASCADE;
+DROP TABLE IF EXISTS organizations     CASCADE;
