@@ -1,6 +1,6 @@
-import { NhostClient } from '@nhost/nhost-js';
+import { NhostClient } from '@nhost/react';
 
 export const nhost = new NhostClient({
-  subdomain: 'local',
-  region: ''
+  subdomain: import.meta.env.VITE_NHOST_SUBDOMAIN || 'iuvyalzugeyxixmbxyng',
+  region: import.meta.env.VITE_NHOST_REGION || 'ap-south-1'
 });

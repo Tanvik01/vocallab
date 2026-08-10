@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useMutation, gql } from '@apollo/client';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
@@ -30,8 +30,8 @@ const TRIGGER_RUN = gql`
 export const WorkflowList = () => {
   const { activeUser } = useAuth();
   const navigate = useNavigate();
-  const { data, loading, refetch } = useQuery(GET_WORKFLOWS, {
-    variables: { orgId: activeUser.orgId },
+  const { data, loading } = useQuery(GET_WORKFLOWS, {
+    variables: { orgId: activeUser?.orgId },
     fetchPolicy: 'network-only' // Ensure fresh data on navigation
   });
   
@@ -56,7 +56,7 @@ export const WorkflowList = () => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 40 }}>
         <h2>Workflows</h2>
-        {activeUser.role !== 'viewer' && (
+        {activeUser?.role !== 'viewer' && (
           <button className="primary">
             <Plus size={16} /> New Workflow
           </button>
@@ -86,7 +86,7 @@ export const WorkflowList = () => {
               </Link>
               
               {/* Hide Run button entirely for viewers */}
-              {activeUser.role !== 'viewer' && (
+              {activeUser?.role !== 'viewer' && (
                 <button className="primary" onClick={() => handleRun(wf.id)}>
                   <Play size={16} /> Run
                 </button>

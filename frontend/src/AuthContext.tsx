@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
-import { useSignInEmailPassword, useSignOut, useAuthenticationStatus, useUserData } from '@nhost/react';
+import { createContext, useContext, useState, type ReactNode, useEffect } from 'react';
+import { useSignInEmailPassword, useAuthenticationStatus, useUserData } from '@nhost/react';
 import { NhostProvider } from '@nhost/react';
 import { nhost } from './nhost';
 
@@ -23,7 +23,6 @@ const AuthBridge = ({ children }: { children: ReactNode }) => {
   const { isAuthenticated, isLoading } = useAuthenticationStatus();
   const user = useUserData();
   const { signInEmailPassword, isLoading: isSigningIn, isError, error } = useSignInEmailPassword();
-  const { signOut } = useSignOut();
   
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

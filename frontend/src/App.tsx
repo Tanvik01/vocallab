@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ApolloProvider } from '@apollo/client';
 import { useAuth, AuthProvider } from './AuthContext';
@@ -16,7 +16,7 @@ const AppContent = () => {
   const { signOut } = useSignOut();
   
   // Re-create Apollo client whenever the JWT changes
-  const client = useMemo(() => createApolloClient(accessToken), [accessToken]);
+  const client = useMemo(() => createApolloClient(accessToken ?? undefined), [accessToken]);
 
   if (!activeUser) return null;
 

@@ -6,7 +6,7 @@ import { getMainDefinition } from '@apollo/client/utilities';
 export const createApolloClient = (accessToken: string | undefined) => {
   // CRITICAL: We NO LONGER inject x-hasura-admin-secret or forge x-hasura-user-id.
   // We send the cryptographically signed JWT to Hasura.
-  const headers = accessToken ? {
+  const headers: Record<string, string> = accessToken ? {
     'Authorization': `Bearer ${accessToken}`
   } : {};
 

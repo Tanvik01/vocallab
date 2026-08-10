@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@apollo/client": "^4.2.10",
+    "@apollo/client": "^3.11.0",
     "@nhost/nhost-js": "^4.8.0",
     "@nhost/react": "^3.11.2",
     "graphql": "^16.14.2",

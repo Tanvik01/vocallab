@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useMutation, gql } from '@apollo/client';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-import { ArrowLeft, ArrowUp, ArrowDown, Plus, Trash2, Save } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ArrowDown, Plus, Trash2 } from 'lucide-react';
 
 const GET_WORKFLOW = gql`
   query GetWorkflow($id: uuid!) {
@@ -69,7 +69,7 @@ export const WorkflowBuilder = () => {
   const steps = workflow.steps;
 
   const handleMove = async (index: number, direction: 'up' | 'down') => {
-    if (activeUser.role === 'viewer') return;
+    if (activeUser?.role === 'viewer') return;
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
     if (targetIndex < 0 || targetIndex >= steps.length) return;
 
@@ -145,7 +145,7 @@ export const WorkflowBuilder = () => {
           {steps.map((step: any, idx: number) => (
             <div key={step.id} className="glass-panel" style={{ padding: 20, display: 'flex', gap: 16 }}>
               {/* Controls */}
-              {activeUser.role !== 'viewer' && (
+              {activeUser?.role !== 'viewer' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
                   <button className="outline" style={{ padding: 4 }} disabled={idx === 0} onClick={() => handleMove(idx, 'up')}>
                     <ArrowUp size={16} />
@@ -159,7 +159,7 @@ export const WorkflowBuilder = () => {
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
                   <h4 style={{ textTransform: 'capitalize' }}>{step.position}. {step.type.replace('_', ' ')}</h4>
-                  {activeUser.role !== 'viewer' && (
+                  {activeUser?.role !== 'viewer' && (
                     <button className="outline" style={{ padding: '4px 8px', color: 'var(--danger)', borderColor: 'var(--danger)' }} onClick={() => handleDelete(step.id)}>
                       <Trash2 size={14} />
                     </button>
@@ -173,7 +173,7 @@ export const WorkflowBuilder = () => {
                        type="text" 
                        defaultValue={step.config.url}
                        onBlur={e => handleConfigChange(step.id, { ...step.config, url: e.target.value })}
-                       disabled={activeUser.role === 'viewer'}
+                       disabled={activeUser?.role === 'viewer'}
                        placeholder="https://..."
                      />
                    </div>
@@ -184,7 +184,7 @@ export const WorkflowBuilder = () => {
                        type="text" 
                        defaultValue={step.config.condition}
                        onBlur={e => handleConfigChange(step.id, { ...step.config, condition: e.target.value })}
-                       disabled={activeUser.role === 'viewer'}
+                       disabled={activeUser?.role === 'viewer'}
                        placeholder="{{steps[0].output.status}} === 200"
                        style={{ flex: 1 }}
                      />
@@ -192,7 +192,7 @@ export const WorkflowBuilder = () => {
                        type="number" 
                        defaultValue={step.config.true_step_position}
                        onBlur={e => handleConfigChange(step.id, { ...step.config, true_step_position: parseInt(e.target.value) })}
-                       disabled={activeUser.role === 'viewer'}
+                       disabled={activeUser?.role === 'viewer'}
                        placeholder="True Position"
                        style={{ width: 120 }}
                      />
@@ -200,7 +200,7 @@ export const WorkflowBuilder = () => {
                        type="number" 
                        defaultValue={step.config.false_step_position}
                        onBlur={e => handleConfigChange(step.id, { ...step.config, false_step_position: parseInt(e.target.value) })}
-                       disabled={activeUser.role === 'viewer'}
+                       disabled={activeUser?.role === 'viewer'}
                        placeholder="False Position"
                        style={{ width: 120 }}
                      />
@@ -216,7 +216,7 @@ export const WorkflowBuilder = () => {
                         try { handleConfigChange(step.id, JSON.parse(e.target.value)); } 
                         catch { /* Ignore invalid JSON */ }
                      }}
-                     disabled={activeUser.role === 'viewer'}
+                     disabled={activeUser?.role === 'viewer'}
                    />
                 )}
               </div>
@@ -224,7 +224,7 @@ export const WorkflowBuilder = () => {
           ))}
           
           {/* Add Step */}
-          {activeUser.role !== 'viewer' && (
+          {activeUser?.role !== 'viewer' && (
             <div className="glass-panel" style={{ padding: 20, display: 'flex', gap: 10, alignItems: 'center', borderStyle: 'dashed' }}>
               <select id="newStepType" style={{ flex: 1 }}>
                 <option value="http_request">HTTP Request</option>
@@ -233,7 +233,7 @@ export const WorkflowBuilder = () => {
                 <option value="notify">Notify (Email)</option>
                 <option value="approval_gate">Approval Gate</option>
                 {/* Editor cannot add db_write, we hide it from UI natively, but backend enforces it regardless */}
-                {activeUser.role === 'owner' && <option value="db_write">DB Write (Privileged)</option>}
+                {activeUser?.role === 'owner' && <option value="db_write">DB Write (Privileged)</option>}
               </select>
               <button className="primary" onClick={() => {
                 const el = document.getElementById('newStepType') as HTMLSelectElement;

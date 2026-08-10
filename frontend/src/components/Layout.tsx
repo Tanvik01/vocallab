@@ -17,9 +17,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const { activeUser } = useAuth();
   
   const { data } = useQuery(GET_QUOTA, {
-    variables: { orgId: activeUser.orgId },
+    variables: { orgId: activeUser?.orgId },
+    skip: !activeUser,
     pollInterval: 5000 
   });
+
+  if (!activeUser) {
+    return <div style={{ padding: 40 }}>Loading user context...</div>;
+  }
 
   const quota = data?.org_monthly_usage[0];
   const percentUsed = quota ? Math.min((quota.quota_used / quota.quota_limit) * 100, 100) : 0;

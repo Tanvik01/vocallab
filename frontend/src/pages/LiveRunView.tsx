@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSubscription, useMutation, gql } from '@apollo/client';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
@@ -106,7 +106,7 @@ export const LiveRunView = () => {
               </div>
 
               {/* Approval Gate UI: Hidden for viewers! */}
-              {sr.status === 'awaiting_approval' && activeUser.role !== 'viewer' && (
+              {sr.status === 'awaiting_approval' && activeUser?.role !== 'viewer' && (
                 <button className="primary" onClick={() => handleApprove(sr.id)}>
                   Approve Execution
                 </button>
