@@ -3,7 +3,7 @@ actions:
     definition:
       kind: synchronous
       handler: "{{ACTION_BASE_URL}}/actions/triggerWorkflowRun"
-      forward_client_headers: true
+      forward_client_headers: false
       headers:
         - name: x-hasura-admin-secret
           value_from_env: HASURA_GRAPHQL_ADMIN_SECRET
@@ -11,7 +11,7 @@ actions:
     definition:
       kind: synchronous
       handler: "{{ACTION_BASE_URL}}/actions/approveStep"
-      forward_client_headers: true
+      forward_client_headers: false
       headers:
         - name: x-hasura-admin-secret
           value_from_env: HASURA_GRAPHQL_ADMIN_SECRET
