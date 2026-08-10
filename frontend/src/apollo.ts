@@ -2,6 +2,7 @@ import { ApolloClient, InMemoryCache, HttpLink, split } from '@apollo/client';
 import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
 import { createClient } from 'graphql-ws';
 import { getMainDefinition } from '@apollo/client/utilities';
+import { nhost } from './nhost';
 
 export const createApolloClient = (accessToken: string | undefined) => {
   // CRITICAL: We NO LONGER inject x-hasura-admin-secret or forge x-hasura-user-id.
@@ -11,12 +12,12 @@ export const createApolloClient = (accessToken: string | undefined) => {
   } : {};
 
   const httpLink = new HttpLink({
-    uri: 'http://localhost:8080/v1/graphql',
+    uri: nhost.graphql.httpUrl,
     headers
   });
 
   const wsLink = new GraphQLWsLink(createClient({
-    url: 'ws://localhost:8080/v1/graphql',
+    url: nhost.graphql.wsUrl,
     connectionParams: () => {
        return { headers };
     }
