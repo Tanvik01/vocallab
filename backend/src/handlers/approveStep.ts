@@ -8,7 +8,7 @@ const BodySchema = z.object({
   input: z.object({
     step_run_id: z.string().uuid()
   }),
-  session_variables: z.record(z.string()).optional()
+  session_variables: z.record(z.string()).nullable().optional()
 });
 
 export const approveStepHandler = async (req: Request, res: Response) => {

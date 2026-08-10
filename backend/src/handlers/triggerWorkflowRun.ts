@@ -6,9 +6,9 @@ const BodySchema = z.object({
   action: z.object({ name: z.string() }),
   input: z.object({
     workflow_id: z.string().uuid(),
-    idempotency_key: z.string().optional()
+    idempotency_key: z.string().nullable().optional()
   }),
-  session_variables: z.record(z.string()).optional()
+  session_variables: z.record(z.string()).nullable().optional()
 });
 
 export const triggerWorkflowRunHandler = async (req: Request, res: Response) => {
@@ -25,7 +25,7 @@ export const triggerWorkflowRunHandler = async (req: Request, res: Response) => 
       return res.status(401).json({ message: 'Unauthorized: missing user id' });
     }
 
-    const result = await startWorkflow(workflow_id, userId, idempotency_key);
+    const result = await startWorkflow(workflow_id, userId, idempotency_key ?? undefined);
     
     if (result.error) {
        return res.status(result.code).json({ message: result.error });
